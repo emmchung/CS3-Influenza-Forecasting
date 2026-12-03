@@ -1,0 +1,3 @@
+Download the exact dataset from:
+https://raw.githubusercontent.com/emmchung/DS-Project-2/main/Data/VirginiaFlu.csv
+Save it as DATA/VirginiaFlu.csv. The starter notebook can also read the link online.

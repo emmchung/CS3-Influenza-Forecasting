@@ -1,62 +1,46 @@
 # Catching the Next Wave: Forecasting Seasonal Influenza Activity in Virginia
 
-## Overview
+**An educational case study for second-year UVA students**  
+Prepared by Emma Chung for DS 4002, Fall 2026.
 
-This case study introduces students to time-series forecasting through
-the analysis of historical influenza activity in Virginia. Students
-will take on the role of a public health data analyst and investigate
-whether historical influenza data can be used to predict future
-influenza activity.
+## Your mission
+Imagine you are a public-health data analyst. Can you use CDC weekly influenza test positivity to anticipate the next season? Does an advanced seasonal forecasting model actually outperform an easy baseline?
 
-This case study was developed as part of DS 4002 at the University
-of Virginia during Fall 2026.
+Start with **[Hook.pdf](Hook.pdf)** (your mission), then **[Rubric.pdf](Rubric.pdf)** (requirements). Read the two short guides in **[SUPPLEMENTAL_MATERIALS](SUPPLEMENTAL_MATERIALS)**, then open the starter notebook.
 
-## Target Audience
+## Repository contents
 
-Second-year undergraduate students with introductory experience
-in Python and statistics. No previous experience with time-series
-forecasting is required.
-
-## Learning Objectives
-
-- Explore real-world public health data.
-- Identify seasonal patterns in time-series data.
-- Develop a forecasting model.
-- Compare model performance against a baseline.
-- Communicate findings and limitations.
-
-## Repository Contents
-
-| File or Folder | Description |
+| Item | Purpose |
 |---|---|
-| Hook.pdf | Introduction to the case study |
-| Rubric.pdf | Assignment instructions and evaluation criteria |
-| DATA | Influenza dataset and data documentation |
-| SCRIPTS | Starter notebook for the analysis |
-| SUPPLEMENTAL_MATERIALS | Background readings and technical resources |
-| requirements.txt | Required Python packages |
+| `Hook.pdf` | One-page scenario and mission |
+| `Rubric.pdf` | Student-facing assessment rubric |
+| `DATA/README.md` | Data dictionary, source, download instructions |
+| `DATA/VirginiaFlu.csv` | *Add this CSV from the original project; link provided below* |
+| `SCRIPTS/starter_notebook.ipynb` | Guided exercises and partially completed Python |
+| `SUPPLEMENTAL_MATERIALS/Influenza_Explainer.pdf` | Accessible public-health explainer; print this |
+| `SUPPLEMENTAL_MATERIALS/Forecasting_Technical_Guide.pdf` | Technical guide to baselines, SARIMA, evaluation; print this |
+| `SUPPLEMENTAL_MATERIALS/REFERENCES.md` | Sources in IEEE style |
+| `requirements.txt` | Python dependencies |
+| `LICENSE` | MIT license for original case-study content/code |
 
-## Getting Started
+## Download the dataset
 
-1. Read Hook.pdf.
-2. Review Rubric.pdf.
-3. Read the supplemental materials.
-4. Download or clone this repository.
-5. Install the required Python packages.
-6. Open SCRIPTS/starter_notebook.ipynb.
-7. Complete the analysis and prepare your final report.
+The source dataset is **`Data/VirginiaFlu.csv`** in the original group project: [download the exact CSV here](https://github.com/emmchung/DS-Project-2/raw/refs/heads/main/Data/VirginiaFlu.csv). Save it as `DATA/VirginiaFlu.csv` in this case-study repository. Alternatively, if the dataset isn't present locally, the notebook can read the source CSV directly from its public URL when internet access is available.
 
-## Data Source
+The original data came from [CDC FluView](https://www.cdc.gov/fluview/) and contain 522 weekly Virginia observations across ten flu seasons (2016–17 to 2025–26). The outcome `percent_positive` is reported in **percentage points**.
 
-The data used in this case study originate from the Centers for
-Disease Control and Prevention's FluView influenza surveillance system.
+## How to start
 
-https://www.cdc.gov/fluview/
+1. Download the whole repo (Code → Download ZIP), or clone it.
+2. Open a terminal in its root folder; run `python -m pip install -r requirements.txt`.
+3. Open `SCRIPTS/starter_notebook.ipynb` in VS Code or Jupyter.
+4. Run the notebook top-to-bottom and complete the sections labelled **YOUR TASK**.
+5. Submit a **2–3 page report and completed notebook**, following `Rubric.pdf`.
 
-## Author
+## Project design
 
-Emma Chung
+The historical project trained on 2016–17 through 2023–24 and tested on 2024–25 and 2025–26. It compared a 52-week seasonal-naïve baseline with SARIMA (1,0,1) × (0,1,1,52). Students use the **fixed model configuration** for an accessible introduction rather than repeating a full parameter search.
 
-University of Virginia
+**Original group's reported results:** SARIMA MAE 3.895, RMSE 6.685; seasonal-naïve MAE 2.591, RMSE 4.883 (percentage points). The **simple baseline performed better** over this evaluation period. The case study emphasizes responsible model assessment rather than assuming complexity means higher accuracy.
 
-DS 4002 - Fall 2026
+See the original project: https://github.com/emmchung/DS-Project-2. All models in this exercise are retrospective and are **not** suitable for use as clinical forecasts.
