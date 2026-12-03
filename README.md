@@ -66,7 +66,7 @@ The supplemental materials folder contains resources to help students understand
 |---|---|
 | [Background](SUPPLEMENTAL_MATERIALS/Background) | Introduction to seasonal influenza and influenza surveillance |
 | [Time Series Forecasting](SUPPLEMENTAL_MATERIALS/Time%20Series%20Forecasting) | Introduction to time-series data, trends, and seasonality |
-| [Seasonal Naive Baseline and SARIMA](SUPPLEMENTAL_MATERIALS/Seasonal%20Naive%20Baseine%20and%20SARIMA) | Explanation of the two forecasting methods used in the analysis |
+| [Seasonal Naive Baseline and SARIMA](SUPPLEMENTAL_MATERIALS/Seasonal%20Naive%20Baseline%20and%20SARIMA) | Explanation of the two forecasting methods used in the analysis |
 | [Supplemental README](SUPPLEMENTAL_MATERIALS/README.md) | Additional explanations, recommended readings, evaluation metrics, and references |
 
 No previous experience with time-series forecasting is required.
