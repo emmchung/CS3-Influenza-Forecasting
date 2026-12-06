@@ -58,18 +58,17 @@ The primary outcome variable is `percent_positive`, which represents the percent
 
 The dataset is available in [DATA/VirginiaFlu.csv](DATA/VirginiaFlu.csv). Additional information about the variables, data source, and limitations can be found in [DATA/README.md](DATA/README.md).
 
+
 ## Supplemental Materials
 
-The supplemental materials folder contains resources to help students understand the public health context and technical methods used in this case study.
+The [Supplemental Materials](SUPPLEMENTAL_MATERIALS/README.md) folder contains:
 
-| Resource | Description |
-|---|---|
-| [Background](SUPPLEMENTAL_MATERIALS/Background) | Introduction to seasonal influenza and influenza surveillance |
-| [Time Series Forecasting](SUPPLEMENTAL_MATERIALS/Time%20Series%20Forecasting) | Introduction to time-series data, trends, and seasonality |
-| [Seasonal Naive Baseline and SARIMA](SUPPLEMENTAL_MATERIALS/Seasonal%20Naive%20Baseline%20and%20SARIMA) | Explanation of the two forecasting methods used in the analysis |
-| [Supplemental README](SUPPLEMENTAL_MATERIALS/README.md) | Additional explanations, recommended readings, evaluation metrics, and references |
+- An introductory explainer on influenza forecasting and its public health applications.
+- A peer-reviewed journal article comparing influenza forecasting methods.
+- Explanations of key forecasting concepts.
+- Optional technical documentation and learning resources.
 
-No previous experience with time-series forecasting is required.
+Students should complete the two recommended readings before beginning the analysis. No previous experience with time-series forecasting is required.
 
 ## Getting Started
 
