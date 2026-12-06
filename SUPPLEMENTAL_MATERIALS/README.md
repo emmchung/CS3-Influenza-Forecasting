@@ -1,141 +1,128 @@
+
 # Supplemental Materials
 
-These resources are intended to help students understand the public health context of influenza forecasting and become familiar with the statistical methods used in this case study. No previous experience with time-series forecasting is required.
+## Overview
 
-## 1. Background: Understanding Seasonal Influenza
+These resources provide background information and additional guidance for the case study, *Catching the Next Wave: Forecasting Seasonal Influenza Activity in Virginia*.
 
-### Recommended Reading
+The materials introduce influenza surveillance, seasonal forecasting methods, and ways to evaluate model performance. Students are encouraged to review the journal articles before beginning their analysis.
 
-**CDC – Flu Season**
+## 1. Background Information
 
-https://www.cdc.gov/flu/about/season.html
+Influenza is a seasonal respiratory illness that generally increases during the fall and winter months in the United States. However, the timing and severity of influenza seasons vary from year to year.
 
-This resource provides background on seasonal influenza, including when influenza activity typically increases and peaks in the United States.
+The CDC monitors influenza activity through its FluView surveillance system. For this case study, students will use weekly influenza percent positivity data from Virginia.
 
-**World Health Organization – Seasonal Influenza**
+Percent positivity represents the percentage of tested specimens that are positive for influenza. It does not represent the percentage of the entire population infected.
 
-https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+Forecasting influenza activity can help public health officials and healthcare systems anticipate periods of increased illness and prepare resources accordingly.
 
-This resource explains the broader public health significance of influenza, including its transmission, symptoms, and prevention.
+## 2. Recommended Journal Articles
 
-## 2. Introduction to Time-Series Forecasting
+### Article 1: Forecasting Flu Activity in the United States
 
-### Recommended Reading
+**Citation:** Lu, J., & Meyer, S. (2020). Forecasting Flu Activity in the United States: Benchmarking an Endemic-Epidemic Beta Model. *International Journal of Environmental Research and Public Health*.
 
-**Forecasting: Principles and Practice – Time Series Graphics**
+**Article:** https://pmc.ncbi.nlm.nih.gov/articles/PMC7068443/
 
-https://otexts.com/fpp3/graphics.html
+**Printable PDF:** https://pmc.ncbi.nlm.nih.gov/articles/PMC7068443/pdf/
 
-This chapter introduces methods for visualizing time-series data and identifying patterns.
+**Relevance:** This study compares different statistical approaches to forecasting influenza activity, including seasonal time-series models. It provides background for understanding why we compare SARIMA with a simpler forecasting approach.
 
-## 3. Seasonal-Naive Baseline
+**Question to consider:** Why is it important to compare a more complex forecasting model against a simpler baseline?
 
-### Recommended Reading
+### Article 2: Multiscale Influenza Forecasting
 
-**Forecasting: Principles and Practice – Some Simple Forecasting Methods**
+**Citation:** Osthus, D., & Moran, K. R. (2021). Multiscale influenza forecasting. *Nature Communications*.
 
-https://otexts.com/fpp3/simple-methods.html
+**Article:** https://pmc.ncbi.nlm.nih.gov/articles/PMC8137955/
 
-Pay particular attention to the section on seasonal-naive forecasting.
+**Printable PDF:** https://pmc.ncbi.nlm.nih.gov/articles/PMC8137955/pdf/
 
-## 4. Introduction to SARIMA
+**Relevance:** This study examines influenza forecasting at state, regional, and national levels. It provides context for why forecasting influenza activity specifically in Virginia may be useful.
 
-### Recommended Reading
+**Question to consider:** What are some advantages and limitations of forecasting influenza activity at the state level?
 
-**Forecasting: Principles and Practice – Seasonal ARIMA Models**
+### Article 3: Evaluation of FluSight Influenza Forecasting
 
-https://otexts.com/fpp3/seasonal-arima.html
+**Citation:** Mathis, S. M., et al. (2024). Evaluation of FluSight influenza forecasting in the 2021–22 and 2022–23 seasons with a new target laboratory-confirmed influenza hospitalizations. *Nature Communications*.
 
-This chapter explains how seasonal ARIMA models incorporate recurring patterns into forecasts.
+**Article:** https://pmc.ncbi.nlm.nih.gov/articles/PMC11282251/
 
-**Statsmodels – SARIMAX Documentation**
+**Printable PDF:** https://pmc.ncbi.nlm.nih.gov/articles/PMC11282251/pdf/
 
-https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html
+**Relevance:** This study evaluates influenza forecasting performance across multiple seasons. Although it focuses on hospitalizations rather than laboratory percent positivity, it illustrates the importance of model evaluation and the challenges of predicting changing influenza patterns.
 
-This documentation provides information about the Python implementation used in the starter notebook.
+**Question to consider:** Why might a forecasting model perform well during one influenza season but poorly during another?
 
-## 5. Evaluating Forecasting Performance
+## 3. Forecasting Concepts
 
-Once a forecasting model has been developed, its predictions must be compared against observed values that were not used to train the model.
+### Time-Series Forecasting
 
-In this case study, we evaluate forecasting performance using two common metrics.
+Time-series forecasting uses observations collected over time to predict future values.
 
-### Mean Absolute Error (MAE)
+Influenza surveillance data often exhibit seasonality, meaning activity follows recurring patterns over the course of a year.
 
-MAE measures the average absolute difference between predicted and observed values.
+Because time order matters, forecasting models should be trained using earlier observations and evaluated on later observations.
 
-For example, if a model has an MAE of 3 percentage points, its predictions differ from the observed influenza positivity by an average of 3 percentage points.
+### Seasonal-Naive Baseline
 
-Lower MAE values indicate better forecasting performance.
+A seasonal-naive forecast assumes future observations will resemble those from a previous seasonal cycle.
 
-### Root Mean Squared Error (RMSE)
+In this case study, the baseline repeats values from the preceding 52 weeks.
 
-RMSE also measures the difference between predicted and observed values, but it places greater emphasis on larger prediction errors.
+This provides a simple benchmark for evaluating whether SARIMA offers an improvement.
 
-A model that occasionally makes very inaccurate predictions may therefore have a relatively high RMSE.
+### SARIMA
 
-Lower RMSE values indicate better forecasting performance.
+SARIMA stands for Seasonal Autoregressive Integrated Moving Average.
 
-### Comparing Models
+It is a statistical model that accounts for relationships between past observations, changes over time, previous prediction errors, and recurring seasonal patterns.
 
-When evaluating the seasonal-naive baseline and SARIMA model, consider the following:
+Students are not expected to derive SARIMA mathematically. Instead, they should focus on interpreting the forecasts and comparing them with the baseline.
 
-- Which model has the lower MAE?
-- Which model has the lower RMSE?
-- Does either model accurately predict periods of high influenza activity?
-- Are there particular periods when the models perform poorly?
-- Does the more complicated model provide a meaningful improvement?
+### Model Evaluation
 
-It is acceptable for the baseline model to outperform SARIMA. The purpose of this assignment is to evaluate the models objectively rather than demonstrate that one particular method is better.
+Two metrics are used in this case study:
 
-### Recommended Reading
+- **Mean Absolute Error (MAE):** Measures the average absolute difference between predicted and observed values.
+- **Root Mean Squared Error (RMSE):** Measures prediction error while placing greater emphasis on larger mistakes.
 
-**Forecasting: Principles and Practice – Evaluating Point Forecast Accuracy**
+For both metrics, lower values indicate better performance.
 
-https://otexts.com/fpp3/accuracy.html
+Students should evaluate whether SARIMA produces more accurate forecasts than the seasonal-naive baseline and discuss possible reasons for the results.
 
-This chapter explains common forecasting evaluation metrics and the importance of evaluating models on unseen data.
+## 4. Additional Resources
 
-## 6. Dataset and Original Project
+The following resources are optional references for students who would like further explanations.
 
-The dataset used in this case study was obtained from the CDC FluView Interactive Dashboard and contains weekly clinical laboratory influenza surveillance data for Virginia.
+**CDC FluView — Influenza Surveillance Data**
 
-The dataset covers ten influenza seasons, from 2016-2017 through 2025-2026.
+https://www.cdc.gov/fluview/
 
-The original dataset and preprocessing scripts are available in the original DS 4002 group project repository.
+Provides information about how influenza surveillance data are collected and reported.
 
-**CDC FluView Interactive Dashboard**
+**Forecasting: Principles and Practice — Hyndman and Athanasopoulos**
 
-https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html
-
-**Original Group Project**
-
-https://github.com/emmchung/DS-Project-2
-
-Students should use the preprocessed VirginiaFlu.csv file provided in the DATA folder of this case study.
-
-## References
-
-[1] World Health Organization, "Influenza (Seasonal)."
-[Online]. Available:
-https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
-
-[2] Centers for Disease Control and Prevention, "Flu Season."
-[Online]. Available:
-https://www.cdc.gov/flu/about/season.html
-
-[3] Centers for Disease Control and Prevention, "FluView Interactive Dashboard."
-[Online]. Available:
-https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html
-
-[4] R. J. Hyndman and G. Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. Melbourne, Australia: OTexts, 2021.
-[Online]. Available:
 https://otexts.com/fpp3/
 
-[5] Statsmodels, "SARIMAX Documentation."
-[Online]. Available:
+Offers explanations of time-series forecasting, seasonal-naive models, SARIMA, and forecasting accuracy metrics.
+
+**Statsmodels SARIMAX Documentation**
+
 https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html
 
-[6] DS 4002 Group Project, "Seasonal Influenza Forecasting in Virginia," University of Virginia, 2026.
-[Online]. Available:
+Provides technical information about the Python implementation of the forecasting model.
+
+## 5. Data Source and Original Project
+
+**CDC FluView**
+
+https://www.cdc.gov/fluview/
+
+**Original DS 4002 Group Project**
+
 https://github.com/emmchung/DS-Project-2
+
+The dataset used in this case study is provided in the repository's DATA folder. The journal articles above are intended as background readings rather than sources of the Virginia dataset.
+
